@@ -1,0 +1,92 @@
+================================================================
+                FIRST INFORMATION REPORT (FIR)
+================================================================
+
+FIR NUMBER: 123/2024
+POLICE STATION: Cyberabad Police Station
+DISTRICT: Cyberabad
+STATE: Telangana
+DATE OF INCIDENT: 15-01-2024
+TIME OF INCIDENT: 10:30 PM
+DATE OF REPORT: 16-01-2024
+TIME OF REPORT: 09:00 AM
+
+================================================================
+SECTION 1: COMPLAINANT DETAILS
+================================================================
+
+NAME: Mr. Rajesh Kumar
+AGE: 42 Years
+GENDER: Male
+OCCUPATION: Businessman
+ADDRESS: H.No. 3-4-567, Green Park Colony, 
+         Kukatpally, Hyderabad - 500072
+PHONE: 9876543210
+AADHAR: 1234-5678-9012
+
+================================================================
+SECTION 2: INCIDENT DETAILS
+================================================================
+
+TYPE OF OFFENCE: Theft/Burglary
+PLACE OF INCIDENT: H.No. 3-4-567, Green Park Colony,
+                    Kukatpally, Hyderabad - 500072
+
+DESCRIPTION OF INCIDENT:
+On 15th January 2024 at approximately 10:30 PM, when the complainant 
+and his family were away attending a wedding function, unknown 
+persons broke into their house by breaking the main door lock.
+
+The following items were stolen:
+1. Gold Jewelry - 50 grams (Approx Value: ₹3,00,000)
+2. Diamond Ring - 2 carats (Approx Value: ₹1,50,000)
+3. Silver Utensils - 2 kg (Approx Value: ₹1,00,000)
+4. Cash - ₹50,000
+5. Laptop - Dell Inspiron (Serial No: DL123456)
+
+Total Loss: Approximately ₹6,00,000
+
+================================================================
+SECTION 3: SUSPECT/WITNESS INFORMATION
+================================================================
+
+SUSPECT DESCRIPTION:
+- Unknown persons
+- CCTV footage from nearby shops shows 3 persons entering the colony
+
+WITNESSES:
+1. Mr. Suresh Reddy - Neighbor (Phone: 9876543211)
+   - Saw suspicious persons near the house at 9:30 PM
+2. Mr. Ravi Sharma - Security Guard (Phone: 9876543212)
+   - Saw a white Maruti Swift car (HR-26-XX-1234) near the colony
+
+================================================================
+SECTION 4: EVIDENCE COLLECTED
+================================================================
+
+1. Fingerprint samples from the broken lock
+2. CCTV footage from nearby shops
+3. Footprint samples from the scene
+4. Photographs of the crime scene
+
+================================================================
+SECTION 5: INVESTIGATION TEAM
+================================================================
+
+INVESTIGATING OFFICER: Inspector S. Reddy
+CONTACT: 9876543213
+POLICE STATION: Cyberabad Police Station
+
+================================================================
+SECTION 6: ACTION TAKEN
+================================================================
+
+1. Crime scene secured
+2. Evidence collection initiated
+3. CCTV footage requested
+4. Witness statements being recorded
+5. Local check posts alerted
+
+================================================================
+                END OF FIR
+================================================================
