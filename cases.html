@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}All Cases{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h4 class="mb-3"><i class="fas fa-folder" style="color: #C4A882;"></i> All Cases</h4>
+    
+    {% if cases %}
+        <div class="card">
+            {% for case in cases %}
+                <div class="checklist-item">
+                    <div class="row align-items-center">
+                        <div class="col-md-4">
+                            <strong>{{ case.title }}</strong>
+                            <div class="small text-muted">{{ case.case_id }}</div>
+                        </div>
+                        <div class="col-md-2">
+                            <span class="badge bg-{% if case.status == 'Open' %}success{% else %}secondary{% endif %}">
+                                {{ case.status }}
+                            </span>
+                        </div>
+                        <div class="col-md-3">
+                            <small class="text-muted">{{ case.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+                        </div>
+                        <div class="col-md-3 text-end">
+                            <a href="{{ url_for('view_case', case_id=case.case_id) }}" class="btn btn-sm btn-primary">
+                                <i class="fas fa-eye"></i> View
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="card text-center py-5">
+            <i class="fas fa-inbox" style="font-size: 3rem; color: #D4C4B7;"></i>
+            <p class="mt-2">No cases yet</p>
+            <a href="{{ url_for('upload') }}" class="btn btn-primary">Upload FIR</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

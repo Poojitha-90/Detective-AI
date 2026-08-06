@@ -1,0 +1,297 @@
+/* ========== PASTEL BROWN THEME ========== */
+:root {
+    --cream: #FDF6F0;
+    --warm-beige: #F5E6D3;
+    --soft-brown: #D4C4B7;
+    --mocha: #C4A882;
+    --taupe: #B8A090;
+    --dark-brown: #8B7A6E;
+    --text-dark: #5C4A3E;
+    --text-light: #8B7A6E;
+    --shadow: rgba(139, 122, 110, 0.15);
+    --card-bg: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+}
+
+/* ========== NAVBAR ========== */
+.navbar {
+    background: linear-gradient(135deg, var(--warm-beige) 0%, var(--soft-brown) 100%);
+    padding: 15px 0;
+    box-shadow: 0 2px 15px var(--shadow);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: var(--text-dark) !important;
+    font-size: 1.4rem;
+}
+
+.navbar-brand i {
+    color: var(--mocha);
+    margin-right: 10px;
+}
+
+.nav-link {
+    color: var(--text-dark) !important;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    padding: 8px 16px !important;
+}
+
+.nav-link:hover {
+    background: rgba(196, 168, 130, 0.2);
+    color: var(--dark-brown) !important;
+}
+
+.nav-link.active {
+    background: rgba(196, 168, 130, 0.3);
+}
+
+/* ========== BUTTONS ========== */
+.btn-primary {
+    background: linear-gradient(135deg, var(--mocha) 0%, var(--taupe) 100%);
+    border: none;
+    color: white;
+    padding: 10px 30px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px var(--shadow);
+    color: white;
+}
+
+.btn-outline-primary {
+    border: 2px solid var(--mocha);
+    color: var(--mocha);
+    border-radius: 25px;
+    padding: 10px 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+    background: var(--mocha);
+    color: white;
+}
+
+.btn-success {
+    background: var(--mocha);
+    border: none;
+    border-radius: 25px;
+    padding: 10px 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-success:hover {
+    background: var(--taupe);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px var(--shadow);
+}
+
+/* ========== CARDS ========== */
+.card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    border: none;
+    box-shadow: 0 4px 20px var(--shadow);
+    padding: 30px;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px var(--shadow);
+}
+
+/* ========== STAT CARDS ========== */
+.stat-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 4px 15px var(--shadow);
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px var(--shadow);
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.stat-label {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-icon {
+    color: var(--mocha);
+    font-size: 2rem;
+}
+
+/* ========== UPLOAD AREA ========== */
+.upload-area {
+    border: 3px dashed var(--soft-brown);
+    border-radius: 16px;
+    padding: 50px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: var(--cream);
+}
+
+.upload-area:hover {
+    border-color: var(--mocha);
+    background: var(--warm-beige);
+}
+
+.upload-area.dragover {
+    border-color: var(--mocha);
+    background: var(--warm-beige);
+}
+
+.upload-icon {
+    font-size: 4rem;
+    color: var(--mocha);
+}
+
+/* ========== ENTITY TAGS ========== */
+.entity-tag {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: 4px;
+}
+
+.entity-tag-name { background: #E8D5C4; color: #6B4F3C; }
+.entity-tag-phone { background: #D4E8D4; color: #3C6B4F; }
+.entity-tag-date { background: #F5E6C4; color: #6B5F3C; }
+.entity-tag-crime { background: #E8D4D4; color: #6B3C3C; }
+.entity-tag-address { background: #D4D4E8; color: #3C3C6B; }
+
+/* ========== QUESTION ITEMS ========== */
+.question-item {
+    padding: 15px 20px;
+    border-left: 4px solid var(--mocha);
+    background: var(--cream);
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.question-priority-High { border-left-color: #C4A882; }
+.question-priority-Medium { border-left-color: #D4C4B7; }
+.question-priority-Low { border-left-color: #E8D5C4; }
+
+/* ========== CHECKLIST ========== */
+.checklist-item {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--warm-beige);
+}
+
+.checklist-item:last-child { border-bottom: none; }
+
+/* ========== ROADMAP ========== */
+.roadmap-phase {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--mocha);
+}
+
+/* ========== ALERTS ========== */
+.alert-success {
+    background: #E8F0E8;
+    border-color: var(--mocha);
+    color: var(--text-dark);
+}
+
+.alert-danger {
+    background: #F0E8E8;
+    border-color: #D4B8B8;
+    color: var(--text-dark);
+}
+
+/* ========== FORMS ========== */
+.form-control {
+    border: 2px solid var(--warm-beige);
+    border-radius: 12px;
+    padding: 12px 16px;
+    transition: all 0.3s ease;
+    background: var(--cream);
+}
+
+.form-control:focus {
+    border-color: var(--mocha);
+    box-shadow: 0 0 0 3px rgba(196, 168, 130, 0.2);
+}
+
+.form-floating label {
+    color: var(--text-light);
+}
+
+/* ========== LANDING PAGE ========== */
+.landing-container {
+    background: var(--card-bg);
+    border-radius: 30px;
+    padding: 50px;
+    box-shadow: 0 20px 60px var(--shadow);
+    max-width: 800px;
+    width: 100%;
+}
+
+.landing-title {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.landing-subtitle {
+    color: var(--text-light);
+    font-size: 1.2rem;
+}
+
+.feature-item {
+    background: var(--cream);
+    padding: 20px;
+    border-radius: 14px;
+    border-left: 4px solid var(--mocha);
+}
+
+.feature-item i {
+    color: var(--mocha);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .landing-container { padding: 30px; }
+    .landing-title { font-size: 2rem; }
+    .stat-number { font-size: 2rem; }
+    .upload-area { padding: 30px; }
+}

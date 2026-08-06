@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis Result{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4><i class="fas fa-file-alt" style="color: #C4A882;"></i> Analysis Report</h4>
+        <div>
+            <a href="{{ url_for('download_report', report_id=report.report_id) }}" class="btn btn-success">
+                <i class="fas fa-download"></i> PDF
+            </a>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-outline-primary">Back</a>
+        </div>
+    </div>
+    
+    <div class="card mb-3">
+        <h6 class="mb-2"><i class="fas fa-info-circle" style="color: #C4A882;"></i> Case Details</h6>
+        <div class="row">
+            <div class="col-md-6">
+                <strong>Title:</strong> {{ report.case.title }}<br>
+                <strong>FIR:</strong> {{ report.case.fir_number or 'N/A' }}
+            </div>
+            <div class="col-md-6">
+                <strong>Case ID:</strong> {{ report.case.case_id }}<br>
+                <strong>Analyzed:</strong> {{ report.analysis_date.strftime('%Y-%m-%d %H:%M') }}
+            </div>
+        </div>
+    </div>
+    
+    <div class="card mb-3">
+        <h6><i class="fas fa-robot" style="color: #C4A882;"></i> Summary</h6>
+        <p>{{ report.summary or 'No summary available' }}</p>
+    </div>
+    
+    {% if report.entities %}
+        <div class="card mb-3">
+            <h6><i class="fas fa-tags" style="color: #C4A882;"></i> Extracted Entities</h6>
+            {% set entities = report.entities if report.entities is mapping else report.entities|from_json %}
+            <div class="row">
+                {% if entities.names %}
+                    <div class="col-md-6">
+                        <strong>Names:</strong>
+                        {% for name in entities.names %}<span class="entity-tag entity-tag-name">{{ name }}</span>{% endfor %}
+                    </div>
+                {% endif %}
+                {% if entities.phones %}
+                    <div class="col-md-6">
+                        <strong>Phones:</strong>
+                        {% for phone in entities.phones %}<span class="entity-tag entity-tag-phone">{{ phone }}</span>{% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            <div class="row mt-2">
+                {% if entities.dates %}
+                    <div class="col-md-6">
+                        <strong>Dates:</strong>
+                        {% for date in entities.dates %}<span class="entity-tag entity-tag-date">{{ date }}</span>{% endfor %}
+                    </div>
+                {% endif %}
+                {% if entities.crime_types %}
+                    <div class="col-md-6">
+                        <strong>Crime Types:</strong>
+                        {% for crime in entities.crime_types %}<span class="entity-tag entity-tag-crime">{{ crime|title }}</span>{% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    {% endif %}
+    
+    {% if report.questions %}
+        <div class="card mb-3">
+            <h6><i class="fas fa-question-circle" style="color: #C4A882;"></i> Investigation Questions</h6>
+            {% set questions = report.questions if report.questions is sequence else report.questions|from_json %}
+            {% for q in questions[:8] %}
+                <div class="question-item question-priority-{{ q.priority }}">
+                    <span class="badge bg-secondary">{{ q.category }}</span>
+                    <span class="badge bg-{% if q.priority == 'High' %}danger{% elif q.priority == 'Medium' %}warning{% else %}info{% endif %}">
+                        {{ q.priority }}
+                    </span>
+                    <div class="mt-1">{{ q.question }}</div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    
+    {% if report.checklist %}
+        <div class="card mb-3">
+            <h6><i class="fas fa-tasks" style="color: #C4A882;"></i> Checklist</h6>
+            {% set checklist = report.checklist if report.checklist is sequence else report.checklist|from_json %}
+            {% for item in checklist[:10] %}
+                <div class="checklist-item">
+                    <span class="badge bg-{% if item.priority == 'Urgent' %}danger{% elif item.priority == 'High' %}warning{% else %}info{% endif %}">
+                        {{ item.priority }}
+                    </span>
+                    <span class="badge bg-secondary">{{ item.category }}</span>
+                    <span class="ms-2">{{ item.task }}</span>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    
+    {% if report.roadmap %}
+        <div class="card">
+            <h6><i class="fas fa-route" style="color: #C4A882;"></i> Roadmap</h6>
+            {% set roadmap = report.roadmap if report.roadmap is mapping else report.roadmap|from_json %}
+            {% for phase in roadmap.phases %}
+                <div class="roadmap-phase">
+                    <h6>{{ phase.phase }}</h6>
+                    <span class="badge bg-info">{{ phase.timeline }}</span>
+                    <ul class="mt-2 mb-0">
+                        {% for task in phase.tasks %}
+                            <li>{{ task }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

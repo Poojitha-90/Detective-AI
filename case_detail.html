@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Case Detail{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4><i class="fas fa-folder-open" style="color: #C4A882;"></i> Case Details</h4>
+        <div>
+            {% if case.status == 'Open' %}
+                <form method="POST" action="{{ url_for('close_case', case_id=case.case_id) }}" style="display:inline;">
+                    <button type="submit" class="btn btn-success" onclick="return confirm('Are you sure you want to close this case?')">
+                        <i class="fas fa-check-circle"></i> Close Case
+                    </button>
+                </form>
+            {% else %}
+                <form method="POST" action="{{ url_for('reopen_case', case_id=case.case_id) }}" style="display:inline;">
+                    <button type="submit" class="btn btn-warning" onclick="return confirm('Are you sure you want to reopen this case?')">
+                        <i class="fas fa-undo"></i> Reopen Case
+                    </button>
+                </form>
+            {% endif %}
+            <a href="{{ url_for('list_cases') }}" class="btn btn-outline-primary">
+                <i class="fas fa-arrow-left"></i> Back
+            </a>
+        </div>
+    </div>
+    
+    <div class="card mb-3">
+        <div class="row">
+            <div class="col-md-6">
+                <strong>Case ID:</strong> {{ case.case_id }}<br>
+                <strong>Title:</strong> {{ case.title }}
+            </div>
+            <div class="col-md-6">
+                <strong>Status:</strong> 
+                <span class="badge bg-{% if case.status == 'Open' %}success{% else %}secondary{% endif %}">
+                    {{ case.status }}
+                </span><br>
+                <strong>Created:</strong> {{ case.created_at.strftime('%Y-%m-%d %H:%M') }}
+            </div>
+        </div>
+        {% if case.fir_number %}
+            <div class="mt-2">
+                <strong>FIR Number:</strong> {{ case.fir_number }}
+            </div>
+        {% endif %}
+        {% if case.description %}
+            <div class="mt-2">
+                <strong>Description:</strong>
+                <p>{{ case.description }}</p>
+            </div>
+        {% endif %}
+        {% if case.closed_at %}
+            <div class="mt-2">
+                <strong>Closed On:</strong> {{ case.closed_at.strftime('%Y-%m-%d %H:%M') }}
+            </div>
+        {% endif %}
+    </div>
+    
+    <h6 class="mb-3"><i class="fas fa-file-pdf" style="color: #C4A882;"></i> Reports</h6>
+    {% if case.reports %}
+        {% for report in case.reports %}
+            <div class="card mb-2">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <i class="fas fa-file-alt"></i>
+                        <span>{{ report.title }}</span>
+                        <small class="text-muted ms-2">{{ report.analysis_date.strftime('%Y-%m-%d %H:%M') }}</small>
+                    </div>
+                    <div>
+                        <a href="{{ url_for('view_report', report_id=report.report_id) }}" class="btn btn-sm btn-primary">
+                            <i class="fas fa-eye"></i> View
+                        </a>
+                        <a href="{{ url_for('download_report', report_id=report.report_id) }}" class="btn btn-sm btn-success">
+                            <i class="fas fa-download"></i> PDF
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="text-center text-muted py-3">
+            <i class="fas fa-file-alt"></i> No reports yet
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2 class="mb-4"><i class="fas fa-tachometer-alt" style="color: #C4A882;"></i> Dashboard</h2>
+    
+    <!-- Quick Actions -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <a href="{{ url_for('upload') }}" class="text-decoration-none">
+                <div class="card text-center h-100">
+                    <i class="fas fa-upload" style="font-size: 2rem; color: #C4A882;"></i>
+                    <h6 class="mt-2">Upload FIR</h6>
+                    <small class="text-muted">Analyze new case</small>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="{{ url_for('list_cases') }}" class="text-decoration-none">
+                <div class="card text-center h-100">
+                    <i class="fas fa-folder" style="font-size: 2rem; color: #C4A882;"></i>
+                    <h6 class="mt-2">View Cases</h6>
+                    <small class="text-muted">All investigations</small>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center h-100">
+                <i class="fas fa-user" style="font-size: 2rem; color: #C4A882;"></i>
+                <h6 class="mt-2">{{ current_user.full_name }}</h6>
+                <small class="text-muted">Welcome back!</small>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Stats -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="stat-number">{{ stats.total }}</div>
+                        <div class="stat-label">Total Cases</div>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-folder"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="stat-number">{{ stats.open }}</div>
+                        <div class="stat-label">Open Cases</div>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="stat-number">{{ stats.reports }}</div>
+                        <div class="stat-label">Reports</div>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-file-pdf"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recent Cases -->
+    <div class="card">
+        <h5 class="mb-3"><i class="fas fa-history" style="color: #C4A882;"></i> Recent Cases</h5>
+        {% if cases %}
+            {% for case in cases %}
+                <div class="checklist-item">
+                    <div class="row align-items-center">
+                        <div class="col-md-5">
+                            <strong>{{ case.title }}</strong>
+                            <div class="small text-muted">{{ case.case_id }}</div>
+                        </div>
+                        <div class="col-md-3">
+                            <span class="badge bg-{% if case.status == 'Open' %}success{% else %}secondary{% endif %}">
+                                {{ case.status }}
+                            </span>
+                        </div>
+                        <div class="col-md-2">
+                            <small class="text-muted">{{ case.created_at.strftime('%Y-%m-%d') }}</small>
+                        </div>
+                        <div class="col-md-2 text-end">
+                            <a href="{{ url_for('view_case', case_id=case.case_id) }}" class="btn btn-sm btn-outline-primary">
+                                View
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="text-center py-4">
+                <i class="fas fa-inbox" style="font-size: 3rem; color: #D4C4B7;"></i>
+                <p class="mt-2">No cases yet. Upload your first FIR!</p>
+                <a href="{{ url_for('upload') }}" class="btn btn-primary">Upload FIR</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

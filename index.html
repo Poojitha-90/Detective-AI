@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Home - AI Investigation Assistant{% endblock %}
+
+{% block content %}
+<div class="container d-flex align-items-center justify-content-center" style="min-height: 80vh;">
+    <div class="landing-container text-center">
+        <div class="mb-4">
+            <i class="fas fa-robot" style="font-size: 4rem; color: #C4A882;"></i>
+        </div>
+        <h1 class="landing-title">AI Investigation Assistant</h1>
+        <p class="landing-subtitle mb-4">Smart support for law enforcement investigations</p>
+        
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <div class="feature-item">
+                    <i class="fas fa-file-pdf"></i>
+                    <strong>Upload & Analyze</strong>
+                    <p class="mb-0 small">FIRs and investigation documents</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="feature-item">
+                    <i class="fas fa-robot"></i>
+                    <strong>AI Analysis</strong>
+                    <p class="mb-0 small">Summaries, entities, insights</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="feature-item">
+                    <i class="fas fa-tasks"></i>
+                    <strong>Investigation Tools</strong>
+                    <p class="mb-0 small">Questions, checklists, roadmaps</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="feature-item">
+                    <i class="fas fa-file-pdf"></i>
+                    <strong>PDF Reports</strong>
+                    <p class="mb-0 small">Professional case reports</p>
+                </div>
+            </div>
+        </div>
+        
+        <div>
+            <a href="{{ url_for('login') }}" class="btn btn-primary me-2">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+            <a href="{{ url_for('register') }}" class="btn btn-outline-primary">
+                <i class="fas fa-user-plus"></i> Register
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

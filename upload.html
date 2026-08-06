@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Upload FIR{% endblock %}
+
+{% block content %}
+<div class="container py-4" style="max-width: 700px;">
+    <div class="card">
+        <h4 class="mb-3"><i class="fas fa-upload" style="color: #C4A882;"></i> Upload FIR</h4>
+        
+        <form method="POST" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label for="title" class="form-label">Case Title</label>
+                <input type="text" class="form-control" id="title" name="title" required>
+            </div>
+            <div class="mb-3">
+                <label for="fir_number" class="form-label">FIR Number</label>
+                <input type="text" class="form-control" id="fir_number" name="fir_number">
+            </div>
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Document</label>
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                    <h6>Drop your FIR here</h6>
+                    <p class="text-muted small">or click to browse</p>
+                    <input type="file" id="fileInput" name="file" accept=".pdf,.png,.jpg,.jpeg" style="display:none;" required>
+                    <div class="small text-muted">PDF, PNG, JPG, JPEG</div>
+                </div>
+                <div id="filePreview" style="display:none;" class="mt-2">
+                    <div class="p-2" style="background:#F5E6D3; border-radius:10px;">
+                        <i class="fas fa-file-alt"></i>
+                        <span id="fileName" class="ms-2"></span>
+                        <span class="float-end">
+                            <button type="button" class="btn btn-sm btn-link" onclick="clearFile()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary w-100">
+                <i class="fas fa-robot"></i> Analyze FIR
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const uploadArea = document.getElementById('uploadArea');
+    const fileInput = document.getElementById('fileInput');
+    const filePreview = document.getElementById('filePreview');
+    const fileName = document.getElementById('fileName');
+    
+    uploadArea.addEventListener('click', () => fileInput.click());
+    
+    uploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadArea.classList.add('dragover');
+    });
+    
+    uploadArea.addEventListener('dragleave', () => {
+        uploadArea.classList.remove('dragover');
+    });
+    
+    uploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadArea.classList.remove('dragover');
+        if (e.dataTransfer.files.length) {
+            fileInput.files = e.dataTransfer.files;
+            handleFileSelect(e.dataTransfer.files[0]);
+        }
+    });
+    
+    fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length) {
+            handleFileSelect(e.target.files[0]);
+        }
+    });
+    
+    function handleFileSelect(file) {
+        if (!file.type.match(/(pdf|png|jpeg|jpg)/)) {
+            alert('Please upload PDF, PNG, or JPG');
+            fileInput.value = '';
+            return;
+        }
+        fileName.textContent = file.name;
+        filePreview.style.display = 'block';
+        uploadArea.style.display = 'none';
+    }
+    
+    function clearFile() {
+        fileInput.value = '';
+        filePreview.style.display = 'none';
+        uploadArea.style.display = 'block';
+    }
+</script>
+{% endblock %}
